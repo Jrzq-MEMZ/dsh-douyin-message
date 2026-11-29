@@ -2,6 +2,8 @@
 
 DeepSeek Harness（DSH）插件：在 **设置 → 抖音私信** 里接管抖音私信——扫码 / Cookie 登录、辅助验证、模型与人设、私信列表选人、全天或窗口期自动聊天，并把聊过的内容压缩成长期记忆。
 
+仓库：<https://github.com/Jrzq-MEMZ/dsh-douyin-message>
+
 ## 功能
 
 - **登录**
@@ -20,6 +22,16 @@ DeepSeek Harness（DSH）插件：在 **设置 → 抖音私信** 里接管抖�
 - **跨平台**：Windows 桌面版 DSH 与 Debian 容器里的 DSH 同一套代码；所有路径基于 `DSH_HOME`（默认 `~/.dsh`）。
 
 ## 安装
+
+### 从 GitHub 安装
+
+```bash
+git clone https://github.com/Jrzq-MEMZ/dsh-douyin-message.git
+cd dsh-douyin-message
+npm install --omit=dev
+```
+
+然后在 DSH 里打开 **插件 → 添加插件**，选择该目录；或在 DSH 里用 `plugin_manager install_bundle` 安装该绝对路径。首次安装后如设置页没有出现，重启一次宿主。
 
 ### 1. 安装插件
 
