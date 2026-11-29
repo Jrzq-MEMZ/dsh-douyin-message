@@ -561,6 +561,11 @@ window.__ModuleLoader__.load({
       return t('wsOff')
     }
 
+    /** Null-safe: the snapshot can be missing while the Host API is unreachable. */
+    function hasAccount(account) {
+      return account !== null && account !== undefined && typeof account.uid === 'string' && account.uid !== ''
+    }
+
     /* ------------------------------------------------------------------ *
      * Sign-in tab
      * ------------------------------------------------------------------ */
@@ -764,7 +769,7 @@ window.__ModuleLoader__.load({
           {
             title: t('account'),
             extra:
-              account?.uid !== ''
+              hasAccount(account)
                 ? h(
                     'div',
                     { className: 'dym-row' },
@@ -773,7 +778,7 @@ window.__ModuleLoader__.load({
                   )
                 : h(Badge, null, t('notLoggedIn')),
           },
-          account?.uid !== '' && account?.uid !== undefined
+          hasAccount(account)
             ? h(
                 'div',
                 { className: 'dym-row-between' },
@@ -823,7 +828,7 @@ window.__ModuleLoader__.load({
         ),
         h(
           Card,
-          { title: account?.uid !== '' && account?.uid !== undefined ? t('reLoginQr') : t('qrTitle'), extra: active ? h(Badge, { tone: 'warn' }, phaseLabel) : null },
+          { title: hasAccount(account) ? t('reLoginQr') : t('qrTitle'), extra: active ? h(Badge, { tone: 'warn' }, phaseLabel) : null },
           qrPanel,
         ),
         h(
@@ -2134,8 +2139,8 @@ window.__ModuleLoader__.load({
             h(
               'span',
               null,
-              h(Dot, { tone: account?.uid !== '' ? (account?.ws === 'connected' ? 'ok' : 'warn') : 'idle' }),
-              account?.uid !== '' && account?.uid !== undefined
+              h(Dot, { tone: hasAccount(account) ? (account.ws === 'connected' ? 'ok' : 'warn') : 'idle' }),
+              hasAccount(account)
                 ? `${account.nickname || account.uid} · ${wsText(account, t)}`
                 : t('notLoggedIn'),
             ),
@@ -2186,8 +2191,8 @@ window.__ModuleLoader__.load({
             ),
           ),
         ),
-        snap === null && error === ''
-          ? h(Empty, null, t('loading'))
+        snap === null
+          ? h(Empty, null, error !== '' ? t('loadFailed') : t('loading'))
           : tab === 'login'
             ? h(LoginTab, { snap, login: snap?.login, t, run, busy })
             : tab === 'env'

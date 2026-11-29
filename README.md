@@ -100,6 +100,7 @@ npx playwright install --with-deps chromium
   - `logs/douyin-message.log`：运行日志
 - Cookie / 会话不会出现在日志、HTTP 响应或设置页里。
 - 插件只在本机回环地址的 DSH 服务上注册同源 HTTP 路由，并校验 Host/Origin，拒绝跨站写操作。
+- 通过服务器 IP / 域名打开 DSH（例如 `http://118.31.17.53:3080`）也可正常使用：同源校验允许 Origin 与 Host 一致，跨站写入仍会被拒绝（无 Origin 的写请求仅本机回环放行）。
 - 自动聊天会真实发送抖音私信。请只对自己有权操作的账号使用，并遵守抖音的社区规范与频率限制。
 
 ## 使用建议
