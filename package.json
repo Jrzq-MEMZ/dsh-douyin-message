@@ -1,0 +1,53 @@
+{
+  "name": "dsh-douyin-message",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Douyin private-message auto-reply plugin for DeepSeek Harness: QR/cookie login, verification, model + persona selection, contact picker, all-day or windowed auto chat, compressed long-term memory.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "icon": "./icon.svg",
+  "dependencies": {
+    "@alemonjs/douyin": "2.1.1",
+    "playwright-core": "1.65.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

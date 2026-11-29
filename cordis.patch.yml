@@ -1,0 +1,6 @@
+# dsh-douyin-message bundle patch: inserts the Douyin private-message plugin row.
+# Host half serves the settings-page HTTP API; client half renders the settings section.
+- insert:
+    - id: douyin-message
+      name: 'dsh-douyin-message'
+      config: {}
